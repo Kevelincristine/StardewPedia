@@ -46,51 +46,45 @@ cursor.execute("""
 
 print("Preferências inválidas:", cursor.fetchall())
 
+
 print("\n===== TESTE 5: PRESENTES MAIS AMADOS =====")
 
 cursor.execute("""
-    SELECT g.name, COUNT(*) AS total
+    SELECT
+        g.name,
+        COUNT(*) AS total
     FROM Gifts g
     JOIN Gift_Preferences gp
         ON g.gift_id = gp.gift_id
     WHERE gp.preference_type = 'loves'
-    GROUP BY g.gift_id
-    ORDER BY total DESC
+    GROUP BY g.gift_id, g.name
+    ORDER BY total DESC, g.name
     LIMIT 10;
 """)
+
+for row in cursor.fetchall():
+    print(row)
+
+
 print("\n===== TESTE 6: COBERTURA DAS PREFERÊNCIAS =====")
 
 cursor.execute("""
     SELECT
-        COUNT(*) AS total_personagens,
-        COUNT(DISTINCT character_id) AS personagens_com_preferencias
-    FROM Characters
-    LEFT JOIN Gift_Preferences USING (character_id);
-""")
-cursor.execute('SELECT COUNT(*) FROM Gifts;')
-print("Total de presentes:", cursor.fetchone()[0])
-
-cursor.execute("""
-    SELECT gift_id, name
-    FROM Gifts
-    ORDER BY gift_id;
+        COUNT(DISTINCT c.character_id) AS total_personagens,
+        COUNT(DISTINCT gp.character_id) AS personagens_com_preferencias
+    FROM Characters c
+    LEFT JOIN Gift_Preferences gp
+        ON c.character_id = gp.character_id;
 """)
 
-print("Primeiros registros:", cursor.fetchmany(10))
-print(cursor.fetchall())
-cursor.execute("""
-    SELECT
-        COUNT(*) AS total_personagens,
-        SUM(
-            CASE WHEN EXISTS (
-                SELECT 1
-                FROM Gift_Preferences gp
-                WHERE gp.character_id = c.character_id
-            )
-            THEN 1 ELSE 0 END
-        ) AS personagens_com_preferencias
-    FROM Characters c;
-""")
+total, com_preferencias = cursor.fetchone()
+
+print("Total de personagens:", total)
+print("Com preferências:", com_preferencias)
+print("Sem preferências:", total - com_preferencias)
+
+if total:
+    print("Cobertura:", f"{com_preferencias / total * 100:.2f}%")
 
 print(cursor.fetchall())
 
