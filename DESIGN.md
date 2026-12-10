@@ -20,7 +20,7 @@ The database also includes image URLs to help users visually identify informatio
 
 The project is intended to serve as a reference database for players, focusing on information retrieval rather than reproducing the game's mechanics or tracking individual player progress.
 
-Future development may include a Python-based search interface using Streamlit, allowing users to interact with the database through a more accessible graphical interface instead of relying exclusively on SQL queries. Another planned improvement is adding image URLs to the `Gifts` table, providing visual references for all gift entries.
+The project now includes a Python-based search interface using Streamlit, allowing users to explore the existing database through a graphical encyclopedia as well as SQL queries. Season artwork remains local, other entity images use their stored URLs, and gifts remain text-only because the `Gifts` table has no image URLs.
 
 
 ## Entities
@@ -266,7 +266,7 @@ The information was collected from online sources rather than directly extracted
 
 Another limitation is the absence of image URLs in the `Gifts` table, while other tables include image references.
 
-Additionally, the current project provides a database structure and SQL queries but does not yet include a graphical user interface for users to search and explore the information.
+The graphical interface displays the existing database as-is; it does not fill missing records or independently verify the information.
 ## Entity-Relationship Diagram
 
 ![Stardew Pedia Entity-Relationship Diagram](img/ER_Diagram.png)
