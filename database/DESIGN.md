@@ -271,3 +271,6 @@ The graphical interface displays the existing database as-is; it does not fill m
 
 ![Stardew Pedia Entity-Relationship Diagram](img/ER_Diagram.png)
 ##
+## Video
+
+Project demonstration video: https://youtu.be/QONQa9Kw-k0
